@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Perfumes | Loja</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0d0b09;
+      --surface:   #161210;
+      --card:      #1c1714;
+      --border:    #2e2520;
+      --gold:      #c9a84c;
+      --gold-dim:  #8a6e32;
+      --gold-soft: rgba(201,168,76,.12);
+      --text:      #e8dcc8;
+      --muted:     #7a6a57;
+      --white:     #f5ede0;
+      --danger:    #c94c4c;
+      --green:     #25D366;
+      --radius:    14px;
+      --logo-h:    100px;
+      --nav-h:     112px;
+      --bot-h:     72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      min-height: 100vh;
+      padding-bottom: var(--bot-h);
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    .app { max-width: 480px; margin: 0 auto; position: relative; }
+
+    /* TOP NAV */
+    .topnav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; height: var(--nav-h);
+      background: rgba(13,11,9,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav__menu { width: 36px; display: flex; flex-direction: column; gap: 5px; }
+    .topnav__menu span { display: block; height: 1.5px; background: var(--gold); border-radius: 2px; }
+    .topnav__menu span:nth-child(2) { width: 70%; }
+    .topnav__logo { flex: 1; display: flex; justify-content: center; }
+    #logoArea { height: var(--logo-h); display: flex; align-items: center; justify-content: center; }
+    #logoArea img { max-height: var(--logo-h); width: auto; object-fit: contain; }
+    .topnav__cart { width: 36px; display: flex; justify-content: flex-end; position: relative; }
+    .cart-icon { width: 28px; height: 28px; color: var(--text); transition: color .2s; }
+    .cart-icon:hover { color: var(--gold); }
+    .cart-badge {
+      position: absolute; top: -4px; right: -4px;
+      background: var(--gold); color: #000; font-size: 9px; font-weight: 700;
+      width: 16px; height: 16px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* PAGES */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* HERO */
+    .hero {
+      position: relative; overflow: hidden; height: 330px;
+      background: linear-gradient(135deg, rgba(26,15,8,.5) 0%, rgba(45,26,14,.45) 40%, rgba(26,10,10,.6) 100%),
+                  url('fundo.png') center/cover no-repeat;
+    }
+    .hero__glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 80% at 30% 60%, rgba(180,80,40,.14) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero__content { position: absolute; left: 28px; bottom: 48px; }
+    .hero__eyebrow {
+      font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+      font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    }
+    .hero__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 300; line-height: 1.3;
+      color: var(--white); margin-bottom: 20px; max-width: 310px;
+    }
+    .hero__title em { font-style: italic; color: var(--gold); font-weight: 400; }
+    .btn-hero {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border: 1px solid var(--gold);
+      color: var(--gold); font-family: 'Josefin Sans', sans-serif;
+      font-size: 11px; font-weight: 300; letter-spacing: 3px; text-transform: uppercase;
+      border-radius: 2px; transition: background .2s, color .2s;
+    }
+    .btn-hero:hover { background: var(--gold); color: #000; }
+
+    .dots { display: flex; justify-content: center; gap: 6px; padding: 14px 0; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
+    .dot.active { background: var(--gold); width: 18px; border-radius: 3px; }
+
+    /* SECTION */
+    .section { padding: 24px 20px 0; }
+    .section__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .section__title {
+      font-size: 13px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--gold);
+      font-family: 'Josefin Sans', sans-serif;
+    }
+    .section__link {
+      font-size: 11px; letter-spacing: 2px; color: var(--muted);
+      display: flex; align-items: center; gap: 6px; text-transform: uppercase;
+      transition: color .2s; font-family: 'Josefin Sans', sans-serif; font-weight: 300;
+    }
+    .section__link:hover { color: var(--gold); }
+
+    /* CATEGORIES */
+    .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .cat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 6px 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 11px;
+      cursor: pointer; transition: border-color .25s, background .25s, transform .2s;
+    }
+    .cat-card:hover { border-color: var(--gold-dim); background: var(--gold-soft); transform: translateY(-2px); }
+    .cat-icon {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: rgba(201,168,76,.07); border: 1px solid rgba(201,168,76,.22);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color .25s, background .25s;
+    }
+    .cat-card:hover .cat-icon { background: rgba(201,168,76,.16); border-color: var(--gold); }
+    .cat-icon svg { color: var(--gold); }
+    .cat-card__title {
+      font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--text); text-align: center; line-height: 1.35;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+
+    /* BRANDS */
+    .brands { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .brand-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 14px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color .2s, background .2s;
+      min-height: 150px;
+    }
+    .brand-card:hover { border-color: var(--gold-dim); background: var(--gold-soft); }
+    .brand-img { max-width: 90%; max-height: 110px; object-fit: contain; }
+
+    /* PRODUCT CARDS */
+    .products-scroll {
+      display: flex; gap: 14px; overflow-x: auto;
+      padding: 4px 20px 16px; scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .products-scroll::-webkit-scrollbar { display: none; }
+    .prod-card {
+      flex: 0 0 168px; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; transition: border-color .2s, transform .2s; cursor: pointer;
+    }
+    .prod-card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+    .prod-card__img {
+      position: relative; height: 165px;
+      background: linear-gradient(135deg, #1c1410, #2a1a10);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .prod-real-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 2; background: var(--card);
+    }
+    .prod-bottle {
+      width: 58px; height: 94px; border-radius: 8px 8px 5px 5px; position: relative;
+      z-index: 1;
+    }
+    .prod-bottle::before {
+      content: ''; width: 38%; height: 9px; display: block;
+      background: inherit; filter: brightness(1.5); border-radius: 3px 3px 0 0;
+      position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    }
+    .pb-rose   { background: linear-gradient(160deg, #d4956a, #8b3a1a); }
+    .pb-dark   { background: linear-gradient(160deg, #2a2a4a, #0f0f25); }
+    .pb-wine   { background: linear-gradient(160deg, #7b2d42, #1f0614); }
+    .pb-gold   { background: linear-gradient(160deg, #c9a84c, #7a5a20); }
+    .pb-amber  { background: linear-gradient(160deg, #c07840, #5a2e0a); }
+    .pb-smoke  { background: linear-gradient(160deg, #4a4a5a, #1a1a2a); }
+    .pb-green  { background: linear-gradient(160deg, #4a7a5a, #1a3a2a); }
+    .pb-purple { background: linear-gradient(160deg, #6a3a7a, #2a0a3a); }
+
+    .wishlist-btn {
+      position: absolute; top: 10px; right: 10px;
+      width: 32px; height: 32px; background: rgba(13,11,9,.7); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; transition: background .2s;
+      z-index: 3;
+    }
+    .wishlist-btn:hover { background: var(--gold-soft); }
+    .wishlist-btn svg { color: var(--muted); transition: color .2s; }
+    .wishlist-btn.active svg { color: var(--danger); fill: var(--danger); }
+    .prod-card__info { padding: 14px 13px; }
+    .prod-card__name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px; font-weight: 600; color: var(--white); margin-bottom: 3px; line-height: 1.2;
+    }
+    .prod-card__brand {
+      font-size: 12px; color: var(--muted); letter-spacing: 2px;
+      margin-bottom: 2px; font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+      text-transform: uppercase;
+    }
+    .prod-card__size {
+      font-size: 11px; color: var(--muted); letter-spacing: 1px;
+      margin-bottom: 10px; font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    }
+    .prod-card__price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px; font-weight: 600; color: var(--gold); margin-bottom: 10px;
+    }
+    .btn-buy {
+      width: 100%; padding: 10px; background: transparent;
+      border: 1px solid var(--gold-dim); color: var(--gold);
+      font-size: 12px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase;
+      border-radius: 6px; transition: background .2s, color .2s;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+    .btn-buy:hover { background: var(--gold); color: #000; }
+
+    /* TRUST */
+    .trust {
+      display: flex; gap: 0; margin: 24px 20px 8px;
+      border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+    }
+    .trust-item {
+      flex: 1; padding: 14px 8px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      background: var(--card); border-right: 1px solid var(--border);
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-item svg { color: var(--gold); }
+    .trust-label {
+      font-size: 11px; font-weight: 300; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--text); text-align: center; font-family: 'Josefin Sans', sans-serif;
+    }
+    .trust-sub { font-size: 9px; color: var(--muted); text-align: center; }
+
+    /* WA STRIP */
+    .wa-strip {
+      margin: 20px 20px 0;
+      background: linear-gradient(135deg, #075e54, #128c7e);
+      border-radius: var(--radius); padding: 16px 20px;
+      display: flex; align-items: center; gap: 14px;
+      cursor: pointer; transition: opacity .2s;
+    }
+    .wa-strip:hover { opacity: .9; }
+    .wa-strip svg { flex-shrink: 0; }
+    .wa-strip__text strong { display: block; font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+    .wa-strip__text span { font-size: 14px; color: rgba(255,255,255,.8); }
+
+    /* PAGE HEADER */
+    .page-header { padding: 24px 20px 16px; border-bottom: 1px solid var(--border); }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px; font-weight: 300; color: var(--white);
+    }
+    .page-header p { font-size: 13px; color: var(--muted); margin-top: 4px; font-family: 'Josefin Sans', sans-serif; font-weight: 200; letter-spacing: 1px; }
+
+    /* FILTER CHIPS */
+    .filter-chips {
+      display: flex; gap: 8px; overflow-x: auto;
+      padding: 16px 20px; scrollbar-width: none;
+    }
+    .filter-chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; padding: 8px 18px; border: 1px solid var(--border);
+      border-radius: 50px; font-size: 11px; font-weight: 300; color: var(--muted);
+      transition: all .2s; cursor: pointer;
+      font-family: 'Josefin Sans', sans-serif; letter-spacing: 1px;
+    }
+    .chip:hover, .chip.active { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+
+    .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 0 20px 24px; }
+    .products-grid .prod-card { flex: none; width: 100%; }
+
+    /* CART */
+    .cart-empty { padding: 80px 20px; text-align: center; }
+    .cart-empty svg { color: var(--gold-dim); margin: 0 auto 20px; }
+    .cart-empty h2 { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 300; color: var(--white); margin-bottom: 8px; }
+    .cart-empty p { font-size: 13px; color: var(--muted); }
+    .btn-go {
+      display: inline-block; margin-top: 24px; padding: 13px 30px;
+      border: 1px solid var(--gold); color: var(--gold);
+      font-size: 11px; font-weight: 300; letter-spacing: 3px; text-transform: uppercase;
+      border-radius: 4px; transition: background .2s, color .2s; cursor: pointer;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+    .btn-go:hover { background: var(--gold); color: #000; }
+    .cart-list { padding: 20px 20px 0; }
+    .cart-item {
+      display: flex; gap: 14px; align-items: center;
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+    }
+    .cart-item__thumb {
+      width: 64px; height: 64px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--card); flex-shrink: 0; position: relative; overflow: hidden;
+    }
+    .cart-real-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 2;
+    }
+    .cart-mini-bottle {
+      width: 28px; height: 42px; border-radius: 5px 5px 3px 3px; position: relative;
+      z-index: 1;
+    }
+    .cart-mini-bottle::before {
+      content: ''; width: 40%; height: 6px; display: block;
+      background: inherit; filter: brightness(1.4); border-radius: 2px 2px 0 0;
+      position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+    }
+    .cart-item__info { flex: 1; }
+    .cart-item__name { font-family: 'Cormorant Garamond', serif; font-size: 19px; color: var(--white); }
+    .cart-item__brand { font-size: 10px; color: var(--muted); margin: 2px 0 8px; letter-spacing: 2px; font-family: 'Josefin Sans', sans-serif; font-weight: 200; text-transform: uppercase; }
+    .qty-row { display: flex; align-items: center; gap: 12px; }
+    .qty-btn {
+      width: 28px; height: 28px; border: 1px solid var(--border);
+      border-radius: 6px; display: flex; align-items: center; justify-content: center;
+      color: var(--text); font-size: 17px; cursor: pointer; transition: border-color .2s;
+    }
+    .qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .qty-val { font-size: 17px; font-weight: 600; min-width: 20px; text-align: center; }
+    .cart-item__price { font-size: 16px; font-weight: 600; color: var(--gold); flex-shrink: 0; font-family: 'Cormorant Garamond', serif; }
+
+    /* DELIVERY FORM */
+    .delivery-form {
+      margin: 20px 20px 0; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+    }
+    .delivery-form h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; color: var(--white); margin-bottom: 16px; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label {
+      display: block; font-size: 10px; font-weight: 300; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+    .form-group input, .form-group select {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 14px;
+      font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+      outline: none; transition: border-color .2s;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+    .form-group input::placeholder { color: var(--muted); }
+    .form-group select option { background: var(--card); }
+    .gift-notice {
+      background: var(--gold-soft); border: 1px solid var(--gold-dim);
+      border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--gold);
+      margin-top: 8px; display: none;
+    }
+    .gift-notice.show { display: block; }
+
+    .cart-summary {
+      margin: 16px 20px 0; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+    }
+    .summary-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .summary-row.total {
+      font-size: 19px; font-weight: 600; color: var(--white);
+      padding-top: 12px; border-top: 1px solid var(--border);
+      margin-top: 4px; margin-bottom: 0;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .summary-row.total span:last-child { color: var(--gold); }
+    .btn-checkout {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; margin-top: 16px; padding: 16px;
+      background: var(--green); color: #fff; font-family: 'Josefin Sans', sans-serif;
+      font-size: 12px; font-weight: 300; letter-spacing: 3px; text-transform: uppercase;
+      border-radius: 8px; text-align: center; transition: opacity .2s; cursor: pointer; border: none;
+    }
+    .btn-checkout:hover { opacity: .88; }
+
+    /* BOTTOM NAV */
+    .botnav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; height: var(--bot-h);
+      background: rgba(13,11,9,.95); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border); display: flex; z-index: 100;
+    }
+    .botnav__item {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 5px; color: var(--muted); transition: color .2s;
+      cursor: pointer; position: relative;
+    }
+    .botnav__item.active { color: var(--gold); }
+    .botnav__item span {
+      font-size: 11px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+    .botnav__badge {
+      position: absolute; top: 10px; right: calc(50% - 18px);
+      background: var(--gold); color: #000; font-size: 8px; font-weight: 700;
+      width: 14px; height: 14px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    svg { flex-shrink: 0; }
+
+    /* TOAST POPUP */
+    .toast-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.6);
+      z-index: 999; display: flex; align-items: flex-end;
+      justify-content: center; padding-bottom: 90px;
+      opacity: 0; pointer-events: none; transition: opacity .25s;
+    }
+    .toast-overlay.show { opacity: 1; pointer-events: all; }
+    .toast-card {
+      background: var(--card); border: 1px solid var(--gold-dim);
+      border-radius: 20px 20px 16px 16px; padding: 24px 22px 20px;
+      width: calc(100% - 40px); max-width: 440px;
+      transform: translateY(30px); transition: transform .3s;
+    }
+    .toast-overlay.show .toast-card { transform: translateY(0); }
+    .toast-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .toast-thumb {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--surface); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      position: relative; overflow: hidden;
+    }
+    .toast-real-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 2;
+    }
+    .toast-mini-bottle {
+      width: 22px; height: 34px; border-radius: 4px 4px 3px 3px; position: relative;
+      z-index: 1;
+    }
+    .toast-mini-bottle::before {
+      content: ''; width: 40%; height: 5px; display: block;
+      background: inherit; filter: brightness(1.4); border-radius: 2px 2px 0 0;
+      position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+    }
+    .toast-info {}
+    .toast-label {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 3px;
+      font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    }
+    .toast-name {
+      font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600;
+      color: var(--white); line-height: 1.1;
+    }
+    .toast-brand { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .toast-check {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(37,211,102,.15); border: 1px solid rgba(37,211,102,.4);
+      display: flex; align-items: center; justify-content: center; margin-left: auto; flex-shrink: 0;
+    }
+    .toast-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .toast-btn-sec {
+      padding: 13px; border: 1px solid var(--border); border-radius: 10px;
+      color: var(--text); font-size: 12px; font-weight: 300; letter-spacing: 1px;
+      text-transform: uppercase; transition: border-color .2s, color .2s;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+    .toast-btn-sec:hover { border-color: var(--gold); color: var(--gold); }
+    .toast-btn-prim {
+      padding: 13px; background: var(--gold); border-radius: 10px;
+      color: #000; font-size: 12px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; transition: opacity .2s;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+    .toast-btn-prim:hover { opacity: .85; }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <button class="topnav__menu" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#" class="topnav__logo" onclick="navigate('home'); return false;">
+      <div id="logoArea">
+        <img src="logo.png" alt="Logo da loja" />
+      </div>
+    </a>
+    <button class="topnav__cart" onclick="navigate('cart')" aria-label="Carrinho">
+      <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      <span class="cart-badge" id="topCartBadge">0</span>
+    </button>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero__glow"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow">Nova coleção</p>
+        <h1 class="hero__title">Você não escolhe qualquer perfume,<br><em>você escolhe o que combina com a sua essência.</em></h1>
+        <button class="btn-hero" onclick="navigate('perfumes')" style="margin-top:4px;">
+          Explorar agora
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="dots">
+      <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+
+    <!-- Categories -->
+    <div class="section">
+      <div class="section__head">
+        <span class="section__title">Categorias</span>
+      </div>
+      <div class="cats">
+        <button class="cat-card" onclick="filterAndGo('Femininos')">
+          <div class="cat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M12 15a6 6 0 100-12 6 6 0 000 12z"/>
+              <path d="M12 15v6"/>
+              <path d="M9 18h6"/>
+              <path d="M8 6c0 0 1-2 4-2s4 2 4 2"/>
+            </svg>
+          </div>
+          <span class="cat-card__title">Femi&shy;ninos</span>
+        </button>
+        <button class="cat-card" onclick="filterAndGo('Masculinos')">
+          <div class="cat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M9 3h6l1.5 5H7.5L9 3z"/>
+              <rect x="6" y="8" width="12" height="13" rx="2"/>
+              <path d="M10 12h4M12 10v4"/>
+            </svg>
+          </div>
+          <span class="cat-card__title">Mascu&shy;linos</span>
+        </button>
+        <button class="cat-card" onclick="filterAndGo('Kits')">
+          <div class="cat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M20 12v9H4v-9"/>
+              <path d="M22 7H2v5h20V7z"/>
+              <path d="M12 22V7"/>
+              <path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/>
+              <path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/>
+            </svg>
+          </div>
+          <span class="cat-card__title">Kits &amp; Presentes</span>
+        </button>
+        <button class="cat-card" onclick="filterAndGo('Lançamentos')">
+          <div class="cat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M12 2L9.5 8.5H3l5.5 4-2 6.5L12 15l5.5 4-2-6.5L21 8.5h-6.5L12 2z"/>
+            </svg>
+          </div>
+          <span class="cat-card__title">Lança&shy;mentos</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Brands -->
+    <div class="section" style="margin-top:24px;">
+      <div class="section__head">
+        <span class="section__title">Nossas Marcas</span>
+        <a href="#" class="section__link" onclick="navigate('perfumes'); return false;">
+          Ver todas
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+      <div class="brands">
+        <div class="brand-card" onclick="filterAndGo('Natura')">
+          <img src="marca-natura.png" alt="Natura" class="brand-img" />
+        </div>
+        <div class="brand-card" onclick="filterAndGo('Jequiti')">
+          <img src="marca-jequiti.png" alt="Jequiti" class="brand-img" />
+        </div>
+        <div class="brand-card" onclick="filterAndGo('Eudora')">
+          <img src="marca-eudora.png" alt="Eudora" class="brand-img" />
+        </div>
+        <div class="brand-card" onclick="filterAndGo('Boticário')">
+          <img src="marca-boticario.png" alt="O Boticário" class="brand-img" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Products -->
+    <div class="section" style="margin-top:28px;">
+      <div class="section__head">
+        <span class="section__title">Em Destaque</span>
+        <a href="#" class="section__link" onclick="navigate('perfumes'); return false;">
+          Ver todos
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="products-scroll" id="homeFeatured"></div>
+    <div class="dots" style="padding-top:0;">
+      <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+
+    <!-- Trust -->
+    <div class="trust">
+      <div class="trust-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span class="trust-label">Compra Segura</span>
+        <span class="trust-sub">Dados protegidos</span>
+      </div>
+      <div class="trust-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="1" y="3" width="15" height="13" rx="2"/>
+          <path d="M16 8h4l3 5v3h-7V8z"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+        <span class="trust-label">Entrega Rápida</span>
+        <span class="trust-sub">Região local</span>
+      </div>
+      <div class="trust-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="8" width="18" height="13" rx="2"/>
+          <path d="M8 8V6a4 4 0 018 0v2"/>
+        </svg>
+        <span class="trust-label">Embalagem</span>
+        <span class="trust-sub">Com carinho</span>
+      </div>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="wa-strip" onclick="abrirWhatsAppGeral()">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.862L.057 23.5l5.784-1.517A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.897 0-3.682-.51-5.22-1.4l-.374-.222-3.432.9.916-3.341-.244-.386A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+      </svg>
+      <div class="wa-strip__text">
+        <strong>Fale conosco pelo WhatsApp</strong>
+        <span>Dúvidas, pedidos e atendimento rápido</span>
+      </div>
+    </div>
+    <div style="height:16px;"></div>
+  </section>
+
+  <!-- PERFUMES PAGE -->
+  <section id="page-perfumes" class="page">
+    <div class="page-header">
+      <h1>Todos os Perfumes</h1>
+      <p id="perfumesCount">Carregando...</p>
+    </div>
+    <div class="filter-chips" id="filterChips">
+      <button class="chip active" data-filter="Todos" onclick="applyFilter(this)">Todos</button>
+      <button class="chip" data-filter="Natura" onclick="applyFilter(this)">Natura</button>
+      <button class="chip" data-filter="Jequiti" onclick="applyFilter(this)">Jequiti</button>
+      <button class="chip" data-filter="Eudora" onclick="applyFilter(this)">Eudora</button>
+      <button class="chip" data-filter="Boticário" onclick="applyFilter(this)">O Boticário</button>
+    </div>
+    <div class="products-grid" id="perfumesGrid"></div>
+    <div style="padding: 0 20px;">
+      <div class="wa-strip" onclick="abrirWhatsAppGeral()" style="margin: 0 0 24px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.862L.057 23.5l5.784-1.517A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.897 0-3.682-.51-5.22-1.4l-.374-.222-3.432.9.916-3.341-.244-.386A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+        </svg>
+        <div class="wa-strip__text">
+          <strong>Tem dúvida sobre algum produto?</strong>
+          <span>Chame no WhatsApp, respondemos rápido!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART PAGE -->
+  <section id="page-cart" class="page">
+    <div class="page-header">
+      <h1>Meu Carrinho</h1>
+      <p id="cartSubtitle">0 itens</p>
+    </div>
+    <div id="cartContent"></div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="botnav">
+    <button class="botnav__item active" id="nav-home" onclick="navigate('home')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Home</span>
+    </button>
+    <button class="botnav__item" id="nav-perfumes" onclick="navigate('perfumes')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M9 3h6l1 4H8L9 3z"/>
+        <rect x="7" y="7" width="10" height="13" rx="2"/>
+      </svg>
+      <span>Perfumes</span>
+    </button>
+    <button class="botnav__item" id="nav-whatsapp" onclick="abrirWhatsAppGeral()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.862L.057 23.5l5.784-1.517A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.897 0-3.682-.51-5.22-1.4l-.374-.222-3.432.9.916-3.341-.244-.386A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </button>
+    <button class="botnav__item" id="nav-cart" onclick="navigate('cart')" style="position:relative;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      <span>Carrinho</span>
+      <span class="botnav__badge" id="botCartBadge" style="display:none;">0</span>
+    </button>
+  </nav>
+
+  <!-- TOAST POPUP -->
+  <div class="toast-overlay" id="toastOverlay" onclick="closeToast(event)">
+    <div class="toast-card" id="toastCard">
+      <div class="toast-top">
+        <div class="toast-thumb">
+          <img class="toast-real-img" id="toastImg" src="" alt="" onerror="this.style.display='none'" />
+          <div class="toast-mini-bottle" id="toastBottle"></div>
+        </div>
+        <div class="toast-info">
+          <div class="toast-label">Adicionado ao carrinho</div>
+          <div class="toast-name" id="toastName"></div>
+          <div class="toast-brand" id="toastBrand"></div>
+        </div>
+        <div class="toast-check">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+      </div>
+      <div class="toast-btns">
+        <button class="toast-btn-sec" onclick="closeToastOnly()">Continuar comprando</button>
+        <button class="toast-btn-prim" onclick="irParaCarrinho()">Ver carrinho</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const WA_NUMBER = '5587981739920';
+
+  /* ==========================================================================
+     PRESET DE IMAGENS — para trocar as fotos dos produtos, basta:
+     1) Colocar o arquivo de imagem na mesma pasta deste index.html
+     2) Colocar o nome exato do arquivo no campo "img" do produto abaixo
+     Enquanto o arquivo não existir, o card mostra um frasco colorido no lugar.
+  ========================================================================== */
+  const IMAGE_BASE = '';
+  const PRODUCTS = [
+    { id:1,  name:"Amore Bloom",                         brand:"Jequiti",     img:`${IMAGE_BASE}amore-bloom.png`,                    price:140.00, bottle:"pb-rose",   size:"100ml", tags:["Jequiti"],   featured:true  },
+    { id:2,  name:"Amore",                                brand:"Jequiti",     img:`${IMAGE_BASE}amore.png`,                          price:140.00, bottle:"pb-gold",   size:"100ml", tags:["Jequiti"],   featured:true  },
+    { id:3,  name:"Club 6",                                brand:"Eudora",      img:`${IMAGE_BASE}club-6.png`,                         price:140.00, bottle:"pb-purple", size:"95ml",  tags:["Eudora"],    featured:true  },
+    { id:4,  name:"Club 6 Exclusive",                      brand:"Eudora",      img:`${IMAGE_BASE}club-6-exclusive.png`,               price:180.00, bottle:"pb-wine",   size:"95ml",  tags:["Eudora"],    featured:true  },
+    { id:5,  name:"Liz Desodorante Colônia",               brand:"O Boticário", img:`${IMAGE_BASE}liz-desodorante-colonia.png`,        price:150.00, bottle:"pb-amber",  size:"100ml", tags:["Boticário"], featured:true  },
+    { id:6,  name:"Dream Viagem Encantada Body Splash",    brand:"O Boticário", img:`${IMAGE_BASE}dream-viagem-encantada.png`,         price:130.00, bottle:"pb-green",  size:"200ml", tags:["Boticário"], featured:false },
+    { id:7,  name:"Dream Amor no Ar",                      brand:"O Boticário", img:`${IMAGE_BASE}dream-amor-no-ar.png`,               price:130.00, bottle:"pb-rose",   size:"200ml", tags:["Boticário"], featured:false },
+    { id:8,  name:"Cuide-se Bem Amoruda",                  brand:"O Boticário", img:`${IMAGE_BASE}cuide-se-bem-amoruda.png`,           price:120.00, bottle:"pb-wine",   size:"200ml", tags:["Boticário"], featured:false },
+    { id:9,  name:"Egeo E. Joy Colônia",                   brand:"O Boticário", img:`${IMAGE_BASE}egeo-e-joy.png`,                     price:150.00, bottle:"pb-gold",   size:"90ml",  tags:["Boticário"], featured:true  },
+    { id:10, name:"Colônia Feminina Floratta Red",         brand:"O Boticário", img:`${IMAGE_BASE}floratta-red.png`,                   price:175.00, bottle:"pb-rose",   size:"75ml",  tags:["Boticário"], featured:true  },
+    { id:11, name:"Colônia Floratta Flores Secretas",      brand:"O Boticário", img:`${IMAGE_BASE}floratta-flores-secretas.png`,       price:175.00, bottle:"pb-green",  size:"75ml",  tags:["Boticário"], featured:false },
+    { id:12, name:"Colônia Coffee Woman Duo",              brand:"O Boticário", img:`${IMAGE_BASE}coffee-woman-duo.png`,               price:210.00, bottle:"pb-dark",   size:"100ml", tags:["Boticário"], featured:true  },
+    { id:13, name:"Body Splash Cuide-se Bem Deleite",      brand:"O Boticário", img:`${IMAGE_BASE}cuide-se-bem-deleite.png`,           price:110.00, bottle:"pb-amber",  size:"200ml", tags:["Boticário"], featured:false },
+    { id:14, name:"Liz Aura Colônia",                      brand:"O Boticário", img:`${IMAGE_BASE}liz-aura.png`,                       price:180.00, bottle:"pb-gold",   size:"100ml", tags:["Boticário"], featured:false },
+    { id:15, name:"Botica 214 Golden Gardênia Eau de Parfum", brand:"O Boticário", img:`${IMAGE_BASE}botica-214-golden-gardenia.png`,  price:199.90, bottle:"pb-gold",   size:"75ml",  tags:["Boticário"], featured:true  },
+    { id:16, name:"Glamour Midnight Deo Colônia",          brand:"O Boticário", img:`${IMAGE_BASE}glamour-midnight.png`,               price:140.00, bottle:"pb-smoke",  size:"75ml",  tags:["Boticário"], featured:false },
+    { id:17, name:"Egeo Choc High Colônia",                brand:"O Boticário", img:`${IMAGE_BASE}egeo-choc-high.png`,                 price:140.00, bottle:"pb-dark",   size:"90ml",  tags:["Boticário"], featured:false },
+    { id:18, name:"Coffee Addictive Man Colônia",          brand:"O Boticário", img:`${IMAGE_BASE}coffee-addictive-man.png`,           price:210.00, bottle:"pb-smoke",  size:"100ml", tags:["Boticário"], featured:false },
+    { id:19, name:"Coffee Addictive Colônia Feminina",     brand:"O Boticário", img:`${IMAGE_BASE}coffee-addictive-feminina.png`,      price:210.00, bottle:"pb-wine",   size:"100ml", tags:["Boticário"], featured:false },
+  ];
+
+  let cart = [];
+  let wishlist = new Set();
+  let currentFilter = "Todos";
+
+  function abrirWhatsAppGeral() {
+    const msg = encodeURIComponent('Olá! Vim pelo catálogo e gostaria de mais informações sobre os perfumes. 🌸');
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + msg, '_blank');
+  }
+
+  function enviarPedidoWhatsApp() {
+    const rua    = document.getElementById('inp-rua').value.trim();
+    const numero = document.getElementById('inp-numero').value.trim();
+    const bairro = document.getElementById('inp-bairro').value.trim();
+    const cidade = document.getElementById('inp-cidade').value.trim();
+    const contato= document.getElementById('inp-contato').value.trim();
+    const presente = document.getElementById('inp-presente').value;
+    if (!rua || !numero || !bairro || !cidade || !contato) {
+      alert('Por favor, preencha todos os campos de entrega antes de finalizar.');
+      return;
+    }
+    const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
+    const giftFee  = presente === 'sim' ? 10 : 0;
+    const total    = subtotal + giftFee;
+    let itens = cart.map(c =>
+      `• ${c.name} (${c.brand}) x${c.qty} — R$ ${(c.price * c.qty).toFixed(2).replace('.',',')}`
+    ).join('\n');
+    const msg =
+`🛒 *Novo Pedido*
+
+*Itens:*
+${itens}
+
+🎁 *Embalagem presente:* ${presente === 'sim' ? 'Sim (+R$ 10,00)' : 'Não'}
+
+💰 *Total: R$ ${total.toFixed(2).replace('.',',')}*
+🚚 *Frete: Grátis*
+
+📍 *Endereço de entrega:*
+${rua}, nº ${numero}
+${bairro} — ${cidade}
+
+📞 *Contato:* ${contato}`;
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  function navigate(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.botnav__item').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    const nb = document.getElementById('nav-' + page);
+    if (nb) nb.classList.add('active');
+    window.scrollTo(0, 0);
+    if (page === 'cart') renderCart();
+  }
+
+  function filterAndGo(filter) {
+    currentFilter = filter;
+    document.querySelectorAll('.chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.filter === filter);
+    });
+    renderPerfumesGrid();
+    navigate('perfumes');
+  }
+
+  function applyFilter(el) {
+    currentFilter = el.dataset.filter;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    renderPerfumesGrid();
+  }
+
+  function cardHTML(p) {
+    const inCart = cart.find(c => c.id === p.id);
+    const fav = wishlist.has(p.id);
+    return `
+      <div class="prod-card">
+        <div class="prod-card__img">
+          <img class="prod-real-img" src="${p.img}" alt="${p.name}" onerror="this.style.display='none'" />
+          <div class="prod-bottle ${p.bottle}"></div>
+          <button class="wishlist-btn ${fav?'active':''}" onclick="toggleWish(${p.id},this)" aria-label="Favoritar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="${fav?'currentColor':'none'}" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="prod-card__info">
+          <div class="prod-card__name">${p.name}</div>
+          <div class="prod-card__brand">${p.brand}</div>
+          <div class="prod-card__size">${p.size}</div>
+          <div class="prod-card__price">R$ ${p.price.toFixed(2).replace('.',',')}</div>
+          <button class="btn-buy" onclick="addToCart(${p.id})">${inCart ? '✓ Adicionado' : 'Comprar'}</button>
+        </div>
+      </div>`;
+  }
+
+  function renderFeatured() {
+    const featured = PRODUCTS.filter(p => p.featured);
+    document.getElementById('homeFeatured').innerHTML =
+      featured.map(p => `<div style="flex:0 0 168px;">${cardHTML(p)}</div>`).join('');
+  }
+
+  function renderPerfumesGrid() {
+    const list = currentFilter === 'Todos'
+      ? PRODUCTS
+      : PRODUCTS.filter(p => p.tags.includes(currentFilter));
+    document.getElementById('perfumesGrid').innerHTML = list.map(p => cardHTML(p)).join('');
+    document.getElementById('perfumesCount').textContent =
+      list.length + ' produto' + (list.length !== 1 ? 's' : '');
+  }
+
+  function toggleWish(id, btn) {
+    if (wishlist.has(id)) {
+      wishlist.delete(id);
+      btn.classList.remove('active');
+      btn.querySelector('svg').setAttribute('fill','none');
+    } else {
+      wishlist.add(id);
+      btn.classList.add('active');
+      btn.querySelector('svg').setAttribute('fill','currentColor');
+    }
+  }
+
+  /* TOAST */
+  let toastTimeout = null;
+  function showToast(product) {
+    const img = document.getElementById('toastImg');
+    img.style.display = '';
+    img.src = product.img;
+    img.alt = product.name;
+    document.getElementById('toastBottle').className = 'toast-mini-bottle ' + product.bottle;
+    document.getElementById('toastName').textContent = product.name;
+    document.getElementById('toastBrand').textContent = product.brand;
+    const overlay = document.getElementById('toastOverlay');
+    overlay.classList.add('show');
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => overlay.classList.remove('show'), 6000);
+  }
+  function closeToast(e) {
+    if (e.target === document.getElementById('toastOverlay')) closeToastOnly();
+  }
+  function closeToastOnly() {
+    document.getElementById('toastOverlay').classList.remove('show');
+    if (toastTimeout) clearTimeout(toastTimeout);
+  }
+  function irParaCarrinho() {
+    closeToastOnly();
+    navigate('cart');
+  }
+
+  function addToCart(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    const existing = cart.find(c => c.id === id);
+    if (existing) existing.qty++;
+    else cart.push({...p, qty:1});
+    updateCartBadge();
+    renderFeatured();
+    renderPerfumesGrid();
+    showToast(p);
+  }
+
+  function updateCartBadge() {
+    const total = cart.reduce((s,c) => s + c.qty, 0);
+    document.getElementById('topCartBadge').textContent = total;
+    const bot = document.getElementById('botCartBadge');
+    bot.textContent = total;
+    bot.style.display = total > 0 ? 'flex' : 'none';
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(c => c.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+    updateCartBadge();
+    renderCart();
+    renderFeatured();
+    renderPerfumesGrid();
+  }
+
+  function onGiftChange(sel) {
+    document.getElementById('giftNotice').classList.toggle('show', sel.value === 'sim');
+    recalcTotal();
+  }
+
+  function recalcTotal() {
+    const sel = document.getElementById('inp-presente');
+    if (!sel) return;
+    const gift = sel.value === 'sim' ? 10 : 0;
+    const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
+    const total = subtotal + gift;
+    const giftRow = document.getElementById('giftRow');
+    const totalEl = document.getElementById('totalEl');
+    if (giftRow) giftRow.style.display = gift > 0 ? 'flex' : 'none';
+    if (totalEl) totalEl.textContent = 'R$ ' + total.toFixed(2).replace('.',',');
+  }
+
+  function renderCart() {
+    const el = document.getElementById('cartContent');
+    const sub = document.getElementById('cartSubtitle');
+    const total = cart.reduce((s,c) => s + c.qty, 0);
+    sub.textContent = total + ' item' + (total !== 1 ? 's' : '');
+    if (cart.length === 0) {
+      el.innerHTML = `
+        <div class="cart-empty">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <h2>Carrinho vazio</h2>
+          <p>Adicione perfumes para continuar</p>
+          <button class="btn-go" onclick="navigate('perfumes')">Ver Perfumes</button>
+        </div>
+        <div style="padding:0 20px 24px;">
+          <div class="wa-strip" onclick="abrirWhatsAppGeral()" style="margin:0;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.862L.057 23.5l5.784-1.517A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.897 0-3.682-.51-5.22-1.4l-.374-.222-3.432.9.916-3.341-.244-.386A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+            </svg>
+            <div class="wa-strip__text">
+              <strong>Prefere pedir pelo WhatsApp?</strong>
+              <span>É só chamar, respondemos rapidinho!</span>
+            </div>
+          </div>
+        </div>`;
+      return;
+    }
+    const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
+    const listHTML = cart.map(c => `
+      <div class="cart-item">
+        <div class="cart-item__thumb">
+          <img class="cart-real-img" src="${c.img}" alt="${c.name}" onerror="this.style.display='none'" />
+          <div class="cart-mini-bottle ${c.bottle}"></div>
+        </div>
+        <div class="cart-item__info">
+          <div class="cart-item__name">${c.name}</div>
+          <div class="cart-item__brand">${c.brand}</div>
+          <div class="qty-row">
+            <button class="qty-btn" onclick="changeQty(${c.id},-1)">−</button>
+            <span class="qty-val">${c.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${c.id},1)">+</button>
+          </div>
+        </div>
+        <div class="cart-item__price">R$ ${(c.price*c.qty).toFixed(2).replace('.',',')}</div>
+      </div>`).join('');
+    el.innerHTML = `
+      <div class="cart-list">${listHTML}</div>
+      <div class="delivery-form">
+        <h3>Dados de entrega</h3>
+        <div class="form-group">
+          <label>Rua / Avenida</label>
+          <input type="text" id="inp-rua" placeholder="Ex: Rua das Flores" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <label>Número</label>
+            <input type="text" id="inp-numero" placeholder="Ex: 123" />
+          </div>
+          <div class="form-group">
+            <label>Bairro</label>
+            <input type="text" id="inp-bairro" placeholder="Ex: Centro" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Cidade</label>
+          <input type="text" id="inp-cidade" placeholder="Ex: Lajedo" />
+        </div>
+        <div class="form-group">
+          <label>Seu número de contato</label>
+          <input type="tel" id="inp-contato" placeholder="Ex: (87) 99999-9999" />
+        </div>
+        <div class="form-group">
+          <label>É para presente?</label>
+          <select id="inp-presente" onchange="onGiftChange(this)">
+            <option value="nao">Não</option>
+            <option value="sim">Sim (+R$ 10,00 embalagem especial)</option>
+          </select>
+          <div class="gift-notice" id="giftNotice">🎁 Embalagem especial para presente: +R$ 10,00</div>
+        </div>
+      </div>
+      <div class="cart-summary">
+        <div class="summary-row"><span>Subtotal</span><span>R$ ${subtotal.toFixed(2).replace('.',',')}</span></div>
+        <div class="summary-row" id="giftRow" style="display:none;"><span>Embalagem presente</span><span>R$ 10,00</span></div>
+        <div class="summary-row"><span>Frete</span><span>Grátis 🚚</span></div>
+        <div class="summary-row total"><span>Total</span><span id="totalEl">R$ ${subtotal.toFixed(2).replace('.',',')}</span></div>
+        <button class="btn-checkout" onclick="enviarPedidoWhatsApp()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.862L.057 23.5l5.784-1.517A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.897 0-3.682-.51-5.22-1.4l-.374-.222-3.432.9.916-3.341-.244-.386A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+          </svg>
+          Finalizar pelo WhatsApp
+        </button>
+      </div>
+      <div style="height:20px;"></div>`;
+  }
+
+  renderFeatured();
+  renderPerfumesGrid();
+  updateCartBadge();
+</script>
+</body>
+</html>
